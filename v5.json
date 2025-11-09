@@ -1,0 +1,78 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SAGE v5",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://beta.api.sage.satsure.co/farm-level/v5"
+    },
+    {
+      "url": "https://api.sage.satsure.co/farm-level/v5"
+    }
+  ],
+  "paths": {
+    "/report/request-report": {
+      "post": {
+        "summary": "Request SatSource/Ownership/Renewal report",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "surveyNoDetails": [
+                  {
+                    "regionId": "uuid"
+                  }
+                ],
+                "referenceId": "demo-abc-001",
+                "dataFilters": {
+                  "reportType": 12,
+                  "yearCount": 3
+                },
+                "member_id": "Bank name",
+                "callbackUrl": "https://webhook.site/your-id",
+                "ownershipCallbackUrl": "https://webhook.site/your-id"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "description": "Bad Gateway"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "api-key"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAGE API Sandbox</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist/swagger-ui.css" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <img src="https://dummyimage.com/32x32/1e90ff/ffffff&text=S" alt="logo"/>
+      <span>SAGE API Sandbox</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn link" href="#docs">Docs</a>
+      <a class="btn link" href="#keys">API Test Keys</a>
+      <a class="btn link" href="#best">Best Practices</a>
+      <a class="btn primary" target="_blank" href="https://github.com/new">Fork this</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="search">
+        <input id="filterInput" type="text" placeholder="Search endpoints…" oninput="window.filterOps()" />
+      </div>
+      <div class="nav-section">
+        <div class="nav-title">API Versions</div>
+        <div class="nav-item">
+          <label><input type="radio" name="specver" value="v6" checked onchange="window.loadSpec()" /> v6 — SatSource</label>
+        </div>
+        <div class="nav-item">
+          <label><input type="radio" name="specver" value="v5" onchange="window.loadSpec()" /> v5 — SatSource</label>
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-title">Endpoints</div>
+        <ul id="opsList" class="nav-list"></ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="endpoint-header">
+        <div class="ep-left">
+          <span id="methodPill" class="pill">POST</span>
+          <span id="pathText" class="path">/v6/satsource/report/report-generation</span>
+          <button class="icon-btn" onclick="window.copyText(window.currentPath)">Copy</button>
+          <span class="env-badge" id="envBadge">beta</span>
+        </div>
+        <div class="ep-right">
+          <span class="chip">IN</span>
+          <span class="chip">BD</span>
+          <a class="btn link" href="#keys">API Test Keys</a>
+        </div>
+      </section>
+
+      <section class="auth-block" id="keys">
+        <div class="group">
+          <label>api-key</label>
+          <input id="apiKeyInput" type="text" placeholder="sb_pub_..." oninput="window.updateAuth()" />
+        </div>
+        <div class="group">
+          <label>JWT (optional)</label>
+          <input id="jwtInput" type="text" placeholder="ey..." oninput="window.updateAuth()" />
+        </div>
+        <div class="group">
+          <label>Webhook URL (dev)</label>
+          <div class="row">
+            <input id="webhookInput" type="url" placeholder="https://webhook.site/..." />
+            <button class="btn" onclick="window.open('https://webhook.site', '_blank')">Get URL</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tryout">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Try it out</div>
+            <div class="panel-actions">
+              <button class="btn" onclick="window.openFullscreen()">Expand</button>
+              <button class="btn" onclick="window.copyCurl()">Copy cURL</button>
+            </div>
+          </div>
+          <div class="codebox" id="curlBox"><pre><code id="curlText">curl -X POST ...</code></pre></div>
+        </div>
+
+        <div id="swagger-ui"></div>
+      </section>
+
+      <section id="docs" class="docs">
+        <h2>Notes</h2>
+        <ul>
+          <li>Switch between <strong>v5</strong> and <strong>v6</strong> from the left pane. Endpoints list updates from the spec.</li>
+          <li>Enter <code>api-key</code> and optional <code>JWT</code> to authorize calls.</li>
+          <li>Use <strong>webhook.site</strong> URL while testing callbacks; replace with your URL in production.</li>
+          <li>“Try it out” requires CORS to be allowed from your GitHub Pages origin.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <div id="fullscreenModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-head">
+        <div>cURL Preview</div>
+        <button class="icon-btn" onclick="window.closeFullscreen()">✕</button>
+      </div>
+      <pre class="modal-code" id="curlModal"></pre>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

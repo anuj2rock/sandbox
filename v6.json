@@ -1,0 +1,101 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SAGE v6",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://beta.api.sage.satsure.co/v6"
+    },
+    {
+      "url": "https://api.sage.satsure.co/v6"
+    }
+  ],
+  "paths": {
+    "/satsource/report/report-generation": {
+      "post": {
+        "summary": "Generate SatSource report",
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "reference_id": "demo-123456",
+                "product_type": 1,
+                "callback_params": {
+                  "url": "https://webhook.site/your-id",
+                  "headers": {
+                    "X-Secret": "dev"
+                  }
+                },
+                "ownership_callback_params": {
+                  "url": "https://webhook.site/your-id",
+                  "headers": {
+                    "X-Secret": "dev"
+                  }
+                },
+                "boundary_params": {
+                  "region_id_params": [
+                    {
+                      "unique_identifier": "1",
+                      "region_id": "uuid"
+                    }
+                  ]
+                },
+                "year_count": 3,
+                "output_format": {
+                  "json": {
+                    "sync": true
+                  },
+                  "pdf": {
+                    "sync": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Invalid Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "api-key"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
